@@ -1,0 +1,196 @@
+{
+  "project": "Warning Signs: Predicting Next-Year Bankruptcy to Limit Investment Risk",
+  "group": "Group 22-002",
+  "decision": "Which public companies should a bank's credit analyst put on this year's watch list for closer review?",
+  "source": "p2p_export notebook: code, folds and settings copied from 22_complex_models.ipynb (M08); test set never used",
+  "champion_model": "Random forest: 300 trees, max_features=0.5, min_samples_leaf=50, no class weighting",
+  "primary_metric": "PR-AUC (average precision)",
+  "cv_protocol": "5 time-ordered expanding-window folds; validation years 2009-2013 (17,850 firm-years, 137 failures)",
+  "cv_results": {
+    "label": "Cross-validated, 2009-2013",
+    "validation_firm_years": 17850,
+    "validation_failures": 137,
+    "champion_rf_pr_auc_mean": 0.2255,
+    "champion_rf_pr_auc_ci_95_half_width": 0.1432,
+    "champion_rf_pr_auc_ci_95_bounds": [
+      0.0823,
+      0.3687
+    ],
+    "champion_rf_fold_pr_aucs": {
+      "2009": 0.1132,
+      "2010": 0.1448,
+      "2011": 0.3434,
+      "2012": 0.3562,
+      "2013": 0.1698
+    },
+    "champion_rf_roc_auc_mean": 0.9057,
+    "champion_rf_top5_recall": 0.5992,
+    "baseline_lasso_pr_auc_mean": 0.0722,
+    "baseline_lasso_top5_recall": 0.4429,
+    "altman_z_pr_auc_mean": 0.0225,
+    "altman_z_top5_recall": 0.1418,
+    "no_skill_prevalence": 0.0077,
+    "rf_minus_lasso": {
+      "mean": 0.1533,
+      "ci_95": [
+        0.0349,
+        0.2718
+      ],
+      "folds_won": 5
+    },
+    "pooled_failures_caught_riskiest_5pct": {
+      "Random forest": 81,
+      "LASSO logistic": 60,
+      "Altman Z (1968)": 20
+    }
+  },
+  "display_values_as_on_poster": {
+    "rf_cv_pr_auc": "0.225 [0.08-0.37]",
+    "lasso_cv_pr_auc": "0.072 [0.04-0.10]",
+    "altman_cv_pr_auc": "0.022 [0.02-0.03]",
+    "no_skill": "0.008",
+    "rf_top5_recall": "60%",
+    "lasso_top5_recall": "44%",
+    "altman_top5_recall": "14%",
+    "rf_roc_auc": "0.906",
+    "rf_minus_lasso": "+0.153 (approx. 95% int. +0.04 to +0.27), all 5 CV years"
+  },
+  "top_features_model_reliance": {
+    "method": "Permutation importance: drop in PR-AUC when the ratio is shuffled; forest trained 1999-2012, scored on held-out 2013 (poster Fig. 7). Reliance, not cause.",
+    "pr_auc_2013_unshuffled": 0.1698,
+    "features": [
+      {
+        "feature": "Market value / liabilities",
+        "pr_auc_drop": 0.1392,
+        "sd": 0.0053
+      },
+      {
+        "feature": "Log market value",
+        "pr_auc_drop": 0.0898,
+        "sd": 0.0028
+      },
+      {
+        "feature": "Log total assets",
+        "pr_auc_drop": 0.0767,
+        "sd": 0.0167
+      },
+      {
+        "feature": "Working capital / assets",
+        "pr_auc_drop": 0.0436,
+        "sd": 0.0102
+      },
+      {
+        "feature": "EBITDA / liabilities",
+        "pr_auc_drop": 0.0286,
+        "sd": 0.0097
+      },
+      {
+        "feature": "EBIT / assets",
+        "pr_auc_drop": 0.0268,
+        "sd": 0.0087
+      },
+      {
+        "feature": "Change in liabilities / assets",
+        "pr_auc_drop": 0.0249,
+        "sd": 0.0185
+      },
+      {
+        "feature": "Sales growth",
+        "pr_auc_drop": 0.0135,
+        "sd": 0.0084
+      },
+      {
+        "feature": "Net income / assets",
+        "pr_auc_drop": 0.011,
+        "sd": 0.0034
+      },
+      {
+        "feature": "Current ratio",
+        "pr_auc_drop": 0.0102,
+        "sd": 0.0081
+      },
+      {
+        "feature": "Retained earnings / assets",
+        "pr_auc_drop": 0.0034,
+        "sd": 0.0057
+      },
+      {
+        "feature": "Change in net income / assets",
+        "pr_auc_drop": 0.003,
+        "sd": 0.0046
+      },
+      {
+        "feature": "Gross margin",
+        "pr_auc_drop": -0.0003,
+        "sd": 0.0059
+      },
+      {
+        "feature": "Sales / assets",
+        "pr_auc_drop": -0.0016,
+        "sd": 0.0074
+      },
+      {
+        "feature": "Long-term debt / assets",
+        "pr_auc_drop": -0.0018,
+        "sd": 0.0042
+      },
+      {
+        "feature": "Liabilities / assets",
+        "pr_auc_drop": -0.0065,
+        "sd": 0.0168
+      },
+      {
+        "feature": "Market value growth",
+        "pr_auc_drop": -0.0096,
+        "sd": 0.0122
+      }
+    ]
+  },
+  "validation_set_summary": {
+    "label": "Validation rows 2014-2016 (model fit on 1999-2013 only)",
+    "years": [
+      2014,
+      2015,
+      2016
+    ],
+    "total_firm_years": 10049,
+    "total_failures": 95,
+    "by_year": {
+      "2014": {
+        "firm_years": 3504,
+        "failures": 33,
+        "rf_pr_auc": 0.1517,
+        "lasso_pr_auc": 0.0529,
+        "altman_distress_flags": 1316
+      },
+      "2015": {
+        "firm_years": 3354,
+        "failures": 33,
+        "rf_pr_auc": 0.454,
+        "lasso_pr_auc": 0.1899,
+        "altman_distress_flags": 1404
+      },
+      "2016": {
+        "firm_years": 3191,
+        "failures": 29,
+        "rf_pr_auc": 0.283,
+        "lasso_pr_auc": 0.0887,
+        "altman_distress_flags": 1332
+      }
+    },
+    "rf_minus_lasso_mean": 0.1858,
+    "test_set_status": "2017-2018 test set locked and not used"
+  },
+  "altman_zones_training_data": {
+    "label": "Training data 1999-2013 (poster Fig. 1); not the 2014-2016 rows",
+    "distress_share_of_firm_years": 0.3568,
+    "distress_share_of_failures": 0.7702,
+    "distress_fail_rate": 0.0157,
+    "distress_false_alarms_per_failure": 62.8
+  },
+  "limits": [
+    "Scores are risk ranks, not calibrated probabilities",
+    "Most top flags are still false alarms; analyst review stays",
+    "Public U.S. companies, data end in 2018; company names anonymized"
+  ]
+}
